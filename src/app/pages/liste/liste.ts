@@ -10,8 +10,8 @@ import { Evenements } from '../../services/evenements';
   selector: 'app-liste',
   standalone: true,
   imports: [FormsModule, CarteEvenement, FiltreEvenementsPipe, TriEvenementsPipe],
-  templateUrl: 'liste.html',
-  styleUrl: 'liste.css',
+  templateUrl: './liste.html',
+  styleUrl: './liste.css',
 })
 export class Liste {
   evenementsService = inject(Evenements);

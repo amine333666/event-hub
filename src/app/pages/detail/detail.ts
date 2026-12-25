@@ -10,8 +10,8 @@ import { Reservations } from '../../services/reservations';
   selector: 'app-detail',
   standalone: true,
   imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlacesPipe],
-  templateUrl: 'detail.html',
-  styleUrl: 'detail.css',
+  templateUrl: './detail.html',
+  styleUrl: './detail.css',
 })
 export class Detail {
   private evenementsService = inject(Evenements);
