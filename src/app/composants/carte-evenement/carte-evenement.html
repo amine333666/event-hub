@@ -1,0 +1,23 @@
+<article class="carte" [class.passe]="estPasse()">
+  <div class="carte-haut">
+    <app-badge-categorie [categorie]="evenement().categorie" />
+    @if (estPasse()) {
+      <span class="tag-termine">Terminé</span>
+    }
+    <span class="tag-prix">{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</span>
+  </div>
+
+  <h3>
+    <a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a>
+  </h3>
+  <p class="club">{{ evenement().club }}</p>
+  <p class="meta">{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
+  <p class="meta">{{ evenement().lieu }}</p>
+
+  <div class="carte-actions">
+    <a [routerLink]="['/evenements', evenement().id]" class="btn-lien">Voir le détail</a>
+    <button type="button" (click)="toggleFavori.emit(evenement().id)">
+      {{ estFavori() ? '★ Retirer' : '☆ Ajouter aux favoris' }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,108 @@
+.carte {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carte:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.carte.passe {
+  opacity: 0.62;
+  background: #f3f4f6;
+}
+
+.carte-haut {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-termine,
+.tag-prix {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tag-termine {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tag-prix {
+  background: #eef2ff;
+  color: #3730a3;
+  margin-left: auto;
+}
+
+.carte h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.carte h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte h3 a:hover {
+  text-decoration: underline;
+}
+
+.club {
+  margin: 0;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.meta {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.carte-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn-lien {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.btn-lien:hover {
+  text-decoration: underline;
+}
+
+.carte-actions button {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.carte-actions button:hover {
+  background: #f9fafb;
+}

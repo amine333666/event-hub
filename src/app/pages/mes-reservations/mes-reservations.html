@@ -1,0 +1,13 @@
+<h1>Mes réservations</h1>
+@for (d of details(); track d.id) {
+  <article class="ligne-reservation">
+    <div>
+      <h3>{{ d.evenement?.titre ?? 'Événement' }}</h3>
+      <p>Date : {{ d.evenement?.date | date: 'EEE d MMM y, HH:mm' }}</p>
+      <p>Places réservées : {{ d.nbPlaces }} · Réservé le {{ d.dateReservation | date: 'dd/MM/yyyy' }}</p>
+    </div>
+    <button type="button" (click)="annuler(d.id)">Annuler</button>
+  </article>
+} @empty {
+  <p>Vous n'avez aucune réservation. <a routerLink="/evenements">Parcourir les événements</a></p>
+}

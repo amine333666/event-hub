@@ -1,0 +1,45 @@
+@if (evenement(); as e) {
+  <h1>Réserver : {{ e.titre }}</h1>
+  @if (confirmation()) {
+    <p class="succes">Réservation enregistrée !</p>
+    <a routerLink="/mes-reservations">Aller à Mes réservations</a>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+      <label>
+        Nom complet
+        <input type="text" formControlName="nom" />
+        @if (form.controls.nom.invalid && form.controls.nom.touched) {
+          <small class="erreur">Au moins deux mots requis.</small>
+        }
+      </label>
+
+      <label>
+        Téléphone (8 chiffres)
+        <input type="tel" formControlName="telephone" />
+        @if (form.controls.telephone.invalid && form.controls.telephone.touched) {
+          <small class="erreur">Veuillez saisir exactement 8 chiffres.</small>
+        }
+      </label>
+
+      <label>
+        Nombre de places (1 à 4, max {{ placesRestantes() }})
+        <input type="number" formControlName="nbPlaces" />
+        @if (form.controls.nbPlaces.invalid && form.controls.nbPlaces.touched) {
+          <small class="erreur">Entre 1 et 4 places, sans dépasser {{ placesRestantes() }}.</small>
+        }
+      </label>
+
+      <label class="case">
+        <input type="checkbox" formControlName="reglement" />
+        J'accepte le règlement du club
+      </label>
+      @if (form.controls.reglement.invalid && form.controls.reglement.touched) {
+        <small class="erreur">Acceptation obligatoire.</small>
+      }
+
+      <button type="submit">Confirmer la réservation</button>
+    </form>
+  }
+} @else {
+  <p class="alerte">Événement introuvable.</p>
+}

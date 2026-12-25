@@ -1,0 +1,19 @@
+<h1>Connexion</h1>
+@if (erreur()) {
+  <p class="alerte">{{ erreur() }}</p>
+}
+<form [formGroup]="form" (ngSubmit)="seConnecter()" novalidate>
+  <label>
+    E-mail
+    <input type="email" formControlName="email" />
+  </label>
+  <label>
+    Mot de passe
+    <input type="password" formControlName="motDePasse" />
+  </label>
+  <button type="submit">Se connecter</button>
+</form>
+<p class="aide">
+  Démo : <code>etudiant@iset.tn</code> / <code>etudiant123</code> ou
+  <code>club@iset.tn</code> / <code>club123</code>
+</p>

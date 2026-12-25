@@ -1,0 +1,20 @@
+<h1>Nouvel événement</h1>
+<form [formGroup]="form" (ngSubmit)="publier()" novalidate>
+  <label>Titre <input type="text" formControlName="titre" /></label>
+  <label>Description <textarea rows="4" formControlName="description"></textarea></label>
+  <label>
+    Catégorie
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </label>
+  <label>Club <input type="text" formControlName="club" /></label>
+  <label>Lieu <input type="text" formControlName="lieu" /></label>
+  <label>Date et heure <input type="datetime-local" formControlName="date" /></label>
+  <label>Capacité (min 5) <input type="number" formControlName="capacite" /></label>
+  <label class="case"><input type="checkbox" formControlName="gratuit" /> Événement gratuit</label>
+  <button type="submit" [disabled]="form.invalid">Publier</button>
+</form>
